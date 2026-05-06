@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Login - Here I Am</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<style>
+  :root {
+    --rose: #C0394B;
+    --rose-dark: #8B1A2A;
+    --rose-light: #E8697A;
+    --blush: #F2B8BC;
+    --blush-soft: #FAE8EA;
+    --cream: #FFF7F5;
+    --charcoal: #1C1116;
+    --muted: #6B4A52;
+    --white: #FFFFFF;
+    --safe-green: #2A9D5C;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--charcoal);
+    background:
+      radial-gradient(circle at top left, rgba(242,184,188,.5), transparent 34rem),
+      radial-gradient(circle at bottom right, rgba(192,57,75,.16), transparent 32rem),
+      var(--cream);
+  }
+
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 4rem;
+    background: rgba(255, 247, 245, 0.88);
+    border-bottom: 1px solid rgba(192,57,75,0.08);
+    backdrop-filter: blur(16px);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: var(--rose-dark);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--rose); }
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+    color: white;
+    display: grid;
+    place-items: center;
+  }
+
+  .nav-actions { display: flex; align-items: center; gap: 1rem; }
+  .nav-link {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: .92rem;
+    font-weight: 600;
+  }
+
+  .nav-link:hover { color: var(--rose); }
+  .nav-profile {
+    color: var(--rose-dark);
+    text-decoration: none;
+    font-size: .92rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .58rem 1rem;
+    border: 1px solid rgba(192,57,75,.16);
+    border-radius: 999px;
+    background: rgba(255,255,255,.68);
+  }
+
+  .nav-profile[hidden] { display: none; }
+
+  main {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 7.5rem 1.5rem 3rem;
+  }
+
+  .auth-shell {
+    width: min(100%, 960px);
+    display: grid;
+    grid-template-columns: .95fr 1.05fr;
+    background: rgba(255,255,255,.68);
+    border: 1px solid rgba(192,57,75,.12);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(139,26,42,.12);
+    backdrop-filter: blur(14px);
+  }
+
+  .auth-panel {
+    padding: 3rem;
+    background: linear-gradient(145deg, var(--rose-dark), var(--rose));
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 560px;
+  }
+
+  .auth-panel h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4vw, 4rem);
+    line-height: 1.05;
+    margin-bottom: 1rem;
+  }
+
+  .auth-panel p {
+    color: rgba(255,255,255,.78);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 28rem;
+  }
+
+  .status-card {
+    margin-top: 2rem;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 18px;
+    padding: 1rem;
+    background: rgba(255,255,255,.1);
+  }
+
+  .status-card strong { display: block; margin-bottom: .35rem; }
+  .status-card span { color: rgba(255,255,255,.72); font-size: .9rem; }
+
+  .form-wrap { padding: 3rem; display: flex; flex-direction: column; justify-content: center; }
+  .form-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    color: var(--rose-dark);
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-weight: 800;
+    margin-bottom: .85rem;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 3rem);
+    margin-bottom: .7rem;
+  }
+
+  .form-sub { color: var(--muted); line-height: 1.55; margin-bottom: 2rem; }
+  form { display: grid; gap: 1.1rem; }
+  label { display: grid; gap: .45rem; color: var(--charcoal); font-weight: 700; font-size: .9rem; }
+  input {
+    width: 100%;
+    border: 1px solid rgba(192,57,75,.18);
+    border-radius: 14px;
+    padding: .95rem 1rem;
+    background: rgba(255,255,255,.82);
+    color: var(--charcoal);
+    font: inherit;
+    outline: none;
+  }
+
+  input:focus { border-color: var(--rose); box-shadow: 0 0 0 4px rgba(192,57,75,.1); }
+  .password-field { position: relative; }
+  .password-field input { padding-right: 3.2rem; }
+  .password-toggle {
+    position: absolute;
+    top: 50%;
+    right: .75rem;
+    transform: translateY(-50%);
+    width: 2.2rem;
+    height: 2.2rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    box-shadow: none;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+  }
+
+  .password-toggle:hover {
+    color: var(--rose);
+    background: var(--blush-soft);
+    transform: translateY(-50%);
+  }
+  .form-row { display: flex; justify-content: space-between; gap: 1rem; align-items: center; font-size: .88rem; color: var(--muted); }
+  .form-row a, .switch-auth a { color: var(--rose-dark); font-weight: 800; text-decoration: none; }
+
+  button {
+    border: 0;
+    border-radius: 999px;
+    padding: 1rem 1.25rem;
+    margin-top: .45rem;
+    background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+    color: white;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    box-shadow: 0 12px 26px rgba(192,57,75,.26);
+  }
+
+  button:hover { transform: translateY(-1px); }
+  .switch-auth { margin-top: 1.5rem; color: var(--muted); text-align: center; }
+  .message { min-height: 1.4rem; color: var(--safe-green); font-weight: 700; font-size: .92rem; }
+  .message.error { color: var(--rose); }
+
+  @media (max-width: 780px) {
+    nav {
+      padding: 1rem 1.25rem;
+      gap: .8rem;
+    }
+    .nav-logo { font-size: 1.12rem; min-width: 0; }
+    .logo-icon { width: 32px; height: 32px; flex: 0 0 32px; }
+    .nav-actions { gap: .55rem; flex-wrap: wrap; justify-content: flex-end; }
+    .nav-link,
+    .nav-profile { font-size: .85rem; }
+    .auth-shell { grid-template-columns: 1fr; }
+    .auth-panel { min-height: auto; padding: 2rem; }
+    .form-wrap { padding: 2rem; }
+  }
+  @media (max-width: 480px) {
+    body { background-attachment: fixed; }
+    nav { align-items: flex-start; flex-wrap: wrap; }
+    .nav-logo { flex: 1 1 100%; }
+    .nav-actions { width: 100%; justify-content: stretch; }
+    .nav-link,
+    .nav-profile {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+      padding: .55rem .7rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,.6);
+    }
+    main { padding: 8.5rem .85rem 2rem; }
+    .auth-shell { border-radius: 22px; }
+    .auth-panel,
+    .form-wrap { padding: 1.35rem; }
+    .auth-panel h1,
+    h2 { font-size: 2rem; }
+    .form-row { flex-direction: column; align-items: flex-start; gap: .45rem; }
+    button[type="submit"] { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html#hero">
+    <div class="logo-icon"><i class="ph-fill ph-gender-female"></i></div>
+    Here<span>I Am</span>
+  </a>
+  <div class="nav-actions">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" id="registerNavLink" href="register.html">Register</a>
+    <a class="nav-profile" id="profileNavLink" href="profile.html" hidden><i class="ph-fill ph-user-circle"></i> Profile</a>
+  </div>
+</nav>
+
+<main>
+  <section class="auth-shell" aria-label="Login form">
+    <aside class="auth-panel">
+      <div>
+        <h1>Welcome back.</h1>
+        <p>Sign in to continue monitoring safe routes, trusted contacts, and emergency protection from your dashboard.</p>
+      </div>
+      <div class="status-card">
+        <strong><i class="ph-fill ph-shield-check"></i> SafeRoute AI ready</strong>
+        <span>Your route safety tools are one login away.</span>
+      </div>
+    </aside>
+
+    <div class="form-wrap">
+      <div class="form-kicker"><i class="ph-fill ph-lock-key"></i> Secure access</div>
+      <h2>Login</h2>
+      <p class="form-sub">Use your registered email or mobile number and password to enter your Here I Am account.</p>
+
+      <form id="loginForm">
+        <label>
+          Email or mobile number
+          <input type="text" name="identifier" autocomplete="username" placeholder="you@example.com or +91 98765 43210" required>
+        </label>
+        <label>
+          Password
+          <div class="password-field">
+            <input id="loginPassword" type="password" name="password" autocomplete="current-password" placeholder="Enter your password" required minlength="6">
+            <button class="password-toggle" type="button" aria-label="Show password" aria-controls="loginPassword">
+              <i class="ph ph-eye"></i>
+            </button>
+          </div>
+        </label>
+        <div class="form-row">
+          <span>Keep me protected</span>
+          <a href="register.html">Create account</a>
+        </div>
+        <button type="submit">Login <i class="ph-bold ph-arrow-right"></i></button>
+        <p class="message" id="message" role="status"></p>
+      </form>
+
+      <p class="switch-auth">New here? <a href="register.html">Register for Here I Am</a></p>
+    </div>
+  </section>
+</main>
+
+<script>
+  document.querySelectorAll('.password-toggle').forEach((button) => {
+    button.addEventListener('click', () => {
+      const input = document.getElementById(button.getAttribute('aria-controls'));
+      const icon = button.querySelector('i');
+      const shouldShow = input.type === 'password';
+
+      input.type = shouldShow ? 'text' : 'password';
+      button.setAttribute('aria-label', shouldShow ? 'Hide password' : 'Show password');
+      icon.className = shouldShow ? 'ph ph-eye-slash' : 'ph ph-eye';
+    });
+  });
+
+  fetch('/api/me')
+    .then(response => response.ok ? response.json() : null)
+    .then(result => {
+      if (!result) return;
+      document.getElementById('registerNavLink').style.display = 'none';
+      document.getElementById('profileNavLink').hidden = false;
+    })
+    .catch(() => {});
+
+  document.getElementById('loginForm').addEventListener('submit', async function(event) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const message = document.getElementById('message');
+    const identifier = form.get('identifier').trim();
+    const password = form.get('password');
+
+    message.classList.remove('error');
+    message.textContent = 'Checking your account...';
+
+    try {
+      const response = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ identifier, password })
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        message.textContent = result.message || 'Login failed.';
+        message.classList.add('error');
+        return;
+      }
+
+      message.textContent = 'Login successful. Opening your profile...';
+      setTimeout(() => { window.location.href = 'index.html'; }, 900);
+    } catch {
+      message.textContent = 'Server is not running. Start it with npm start.';
+      message.classList.add('error');
+    }
+  });
+</script>
+</body>
+</html>

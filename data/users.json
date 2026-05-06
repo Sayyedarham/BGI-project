@@ -1,0 +1,23 @@
+{
+  "users": [
+    {
+      "id": "45f16d79-55b9-4e58-8d03-1b5660328e68",
+      "name": "test name",
+      "phone": "+919876543211",
+      "email": "test@gmail.com",
+      "emergency": [
+        {
+          "name": "",
+          "relation": "",
+          "phone": "+9198989886767",
+          "email": ""
+        }
+      ],
+      "salt": "2264652a71615cfab29011a8784b0ced",
+      "passwordHash": "a4774e2406430082e3ace3e1f52ce51ed1497d77e5c965bef8f805ce2f0ec50084788a844b600b47f378ae24529267eedc5d558dc8b485a56a280ef1142665a3",
+      "registeredAt": "2026-05-01T05:32:54.399Z",
+      "signedInAt": "2026-05-04T11:03:20.129Z",
+      "profilePhoto": ""
+    }
+  ]
+}

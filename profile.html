@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Profile - Here I Am</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<style>
+  :root {
+    --rose: #C0394B;
+    --rose-dark: #8B1A2A;
+    --rose-light: #E8697A;
+    --blush-soft: #FAE8EA;
+    --cream: #FFF7F5;
+    --charcoal: #1C1116;
+    --muted: #6B4A52;
+    --white: #FFFFFF;
+    --safe-green: #2A9D5C;
+    --warn-amber: #E9A227;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--charcoal);
+    background:
+      radial-gradient(circle at 14% 8%, rgba(232,105,122,.28), transparent 29rem),
+      radial-gradient(circle at 86% 78%, rgba(42,157,92,.13), transparent 27rem),
+      var(--cream);
+    visibility: hidden;
+  }
+
+  body.ready { visibility: visible; }
+
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 4rem;
+    background: rgba(255, 247, 245, 0.9);
+    border-bottom: 1px solid rgba(192,57,75,0.08);
+    backdrop-filter: blur(16px);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: var(--rose-dark);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--rose); }
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+    color: white;
+    display: grid;
+    place-items: center;
+  }
+
+  .nav-actions { display: flex; align-items: center; gap: 1rem; }
+  .nav-link, .logout-btn {
+    color: var(--muted);
+    text-decoration: none;
+    font: inherit;
+    font-size: .92rem;
+    font-weight: 700;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .nav-link:hover, .logout-btn:hover { color: var(--rose); }
+  main { padding: 8rem 1.5rem 3rem; }
+  .profile-shell {
+    width: min(100%, 1080px);
+    margin: 0 auto;
+    display: grid;
+    gap: 1.3rem;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: center;
+    padding: 2.5rem;
+    background: rgba(255,255,255,.76);
+    border: 1px solid rgba(192,57,75,.12);
+    border-radius: 28px;
+    box-shadow: 0 24px 70px rgba(139,26,42,.1);
+    backdrop-filter: blur(14px);
+  }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    color: var(--rose-dark);
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-weight: 800;
+    margin-bottom: .8rem;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 4rem);
+    line-height: 1.05;
+    margin-bottom: .75rem;
+  }
+
+  .hero p { color: var(--muted); line-height: 1.65; max-width: 42rem; }
+  .avatar {
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+    color: white;
+    font-size: 3rem;
+    font-weight: 900;
+    box-shadow: 0 18px 36px rgba(192,57,75,.24);
+    overflow: hidden;
+  }
+
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.3rem;
+  }
+
+  .panel {
+    background: rgba(255,255,255,.72);
+    border: 1px solid rgba(192,57,75,.12);
+    border-radius: 22px;
+    padding: 1.6rem;
+    box-shadow: 0 14px 40px rgba(139,26,42,.07);
+  }
+
+  .panel h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+  }
+
+  .panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .edit-btn {
+    border: 0;
+    border-radius: 999px;
+    padding: .58rem .9rem;
+    background: var(--blush-soft);
+    color: var(--rose-dark);
+    font: inherit;
+    font-size: .86rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+  }
+
+  .safe-card .edit-btn {
+    color: white;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.16);
+  }
+
+  .info-list { display: grid; gap: .8rem; }
+  .info-item {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: .8rem;
+    align-items: center;
+    padding: .9rem;
+    border-radius: 14px;
+    background: rgba(250,232,234,.7);
+  }
+
+  .info-item i { color: var(--rose-dark); font-size: 1.25rem; }
+  .label { color: var(--muted); font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+  .value { color: var(--charcoal); font-weight: 800; margin-top: .12rem; overflow-wrap: anywhere; }
+  .status-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; }
+  .status {
+    padding: 1rem;
+    border-radius: 16px;
+    background: white;
+    border: 1px solid rgba(192,57,75,.1);
+  }
+
+  .status strong { display: block; font-size: 1.35rem; color: var(--rose-dark); }
+  .status span { display: block; margin-top: .25rem; color: var(--muted); font-size: .86rem; font-weight: 700; }
+  .safe-card {
+    background: linear-gradient(145deg, #1C1116, #4a1320 65%, var(--rose-dark));
+    color: white;
+  }
+
+  .safe-card h2 { color: white; }
+  .safe-card .info-item {
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.12);
+  }
+
+  .safe-card .label, .safe-card p { color: rgba(255,255,255,.68); }
+  .safe-card .value, .safe-card i { color: white; }
+  #emergencyValue { white-space: pre-line; }
+  .edit-form {
+    display: none;
+    gap: .9rem;
+    margin-top: 1rem;
+  }
+
+  .panel.editing .edit-form { display: grid; }
+  .panel.editing .info-list { display: none; }
+  .edit-field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .9rem;
+  }
+
+  .photo-editor {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid rgba(192,57,75,.12);
+    border-radius: 18px;
+    background: rgba(250,232,234,.56);
+  }
+
+  .photo-preview {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 900;
+    box-shadow: 0 12px 26px rgba(192,57,75,.18);
+  }
+
+  .photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .photo-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+    align-items: center;
+  }
+
+  .photo-upload-btn,
+  .photo-remove-btn {
+    border: 0;
+    border-radius: 999px;
+    padding: .72rem .95rem;
+    font: inherit;
+    font-size: .86rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+  }
+
+  .photo-upload-btn { background: var(--blush-soft); color: var(--rose-dark); }
+  .photo-remove-btn { background: rgba(107,74,82,.1); color: var(--muted); }
+  .photo-help { color: var(--muted); font-size: .82rem; font-weight: 700; line-height: 1.45; }
+
+
+  .contacts-editor {
+    display: grid;
+    gap: .9rem;
+  }
+
+  .contact-editor {
+    display: grid;
+    gap: .9rem;
+    padding: 1rem;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 16px;
+    background: rgba(255,255,255,.08);
+  }
+
+  .contact-editor-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    color: white;
+    font-weight: 900;
+  }
+
+  .contact-remove,
+  .add-contact-btn {
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+  }
+
+  .contact-remove {
+    width: 2.2rem;
+    height: 2.2rem;
+    background: rgba(255,255,255,.12);
+    color: white;
+  }
+
+  .add-contact-btn {
+    justify-self: start;
+    padding: .78rem 1rem;
+    background: rgba(255,255,255,.14);
+    color: white;
+  }
+
+  .edit-form label {
+    display: grid;
+    gap: .45rem;
+    color: var(--charcoal);
+    font-weight: 800;
+    font-size: .9rem;
+  }
+
+  .safe-card .edit-form label { color: white; }
+  .edit-form input {
+    width: 100%;
+    border: 1px solid rgba(192,57,75,.18);
+    border-radius: 14px;
+    padding: .9rem 1rem;
+    background: rgba(255,255,255,.88);
+    color: var(--charcoal);
+    font: inherit;
+    outline: none;
+  }
+
+  .edit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .7rem;
+  }
+
+  .save-btn, .cancel-btn {
+    border: 0;
+    border-radius: 999px;
+    padding: .78rem 1rem;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .save-btn { background: linear-gradient(135deg, var(--rose), var(--rose-dark)); color: white; }
+  .cancel-btn { background: rgba(107,74,82,.1); color: var(--muted); }
+  .safe-card .cancel-btn { background: rgba(255,255,255,.12); color: white; }
+  .form-message { min-height: 1.2rem; color: var(--safe-green); font-weight: 800; font-size: .9rem; }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .85rem;
+    margin-top: 1.2rem;
+  }
+
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    min-height: 44px;
+    border: 0;
+    border-radius: 999px;
+    padding: .85rem 1.15rem;
+    color: white;
+    background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+    font: inherit;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .action-btn.secondary {
+    color: var(--rose-dark);
+    background: var(--blush-soft);
+    border: 1px solid rgba(192,57,75,.16);
+  }
+
+  @media (max-width: 760px) {
+    nav {
+      padding: 1rem 1.25rem;
+      gap: .8rem;
+    }
+    .nav-logo { font-size: 1.12rem; min-width: 0; }
+    .logo-icon { width: 32px; height: 32px; flex: 0 0 32px; }
+    .nav-actions { gap: .55rem; flex-wrap: wrap; justify-content: flex-end; }
+    .nav-link,
+    .logout-btn { font-size: .85rem; }
+    .hero, .grid { grid-template-columns: 1fr; }
+    .edit-field-grid { grid-template-columns: 1fr; }
+    .photo-editor { grid-template-columns: 1fr; justify-items: start; }
+    .avatar { width: 104px; height: 104px; font-size: 2.4rem; }
+    .status-grid { grid-template-columns: 1fr; }
+    .hero { padding: 2rem; }
+  }
+  @media (max-width: 480px) {
+    nav { align-items: flex-start; flex-wrap: wrap; }
+    .nav-logo { flex: 1 1 100%; }
+    .nav-actions { width: 100%; justify-content: stretch; }
+    .nav-link,
+    .logout-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: .58rem .7rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,.62);
+    }
+    main { padding: 8.5rem .85rem 2rem; }
+    .profile-shell { gap: .95rem; }
+    .hero,
+    .panel { border-radius: 20px; padding: 1.25rem; }
+    h1 { font-size: 2.15rem; }
+    .hero p { font-size: .95rem; }
+    .panel-heading { align-items: flex-start; flex-direction: column; }
+    .edit-btn { width: 100%; justify-content: center; }
+    .info-item { grid-template-columns: 30px 1fr; padding: .8rem; }
+    .edit-actions,
+    .actions { flex-direction: column; }
+    .save-btn,
+    .cancel-btn,
+    .action-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<script>
+  window.profileReady = fetch('/api/me')
+    .then(response => {
+      if (!response.ok) throw new Error('Not logged in');
+      return response.json();
+    })
+    .then(result => {
+      window.profileUser = result.user;
+      document.body.classList.add('ready');
+    })
+    .catch(() => {
+      window.location.replace('login.html');
+    });
+</script>
+
+<nav>
+  <a class="nav-logo" href="index.html#hero">
+    <div class="logo-icon"><i class="ph-fill ph-gender-female"></i></div>
+    Here<span>I Am</span>
+  </a>
+  <div class="nav-actions">
+    <a class="nav-link" href="index.html">Home</a>
+    <button class="logout-btn" id="logoutBtn" type="button">Logout</button>
+  </div>
+</nav>
+
+<main>
+  <section class="profile-shell" aria-label="User profile">
+    <div class="hero">
+      <div>
+        <div class="kicker"><i class="ph-fill ph-shield-check"></i> Protected profile</div>
+        <h1 id="welcomeTitle">Welcome back.</h1>
+        <p>Your Here I Am profile keeps emergency details and safety preferences ready for faster route planning and SOS response.</p>
+      </div>
+      <div class="avatar" id="avatar">H</div>
+    </div>
+
+    <div class="status-grid">
+      <div class="status">
+        <strong>92</strong>
+        <span>Default safety score</span>
+      </div>
+      <div class="status">
+        <strong id="trustedContactCount">0</strong>
+        <span>Trusted contact saved</span>
+      </div>
+      <div class="status">
+        <strong>Ready</strong>
+        <span>SOS profile status</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="panel" id="accountPanel">
+        <div class="panel-heading">
+          <h2>Account Details</h2>
+          <button class="edit-btn" type="button" data-edit-target="accountPanel"><i class="ph-bold ph-pencil-simple"></i> Edit</button>
+        </div>
+        <div class="info-list">
+          <div class="info-item">
+            <i class="ph-fill ph-user"></i>
+            <div>
+              <div class="label">Full name</div>
+              <div class="value" id="nameValue">Not added</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="ph-fill ph-envelope-simple"></i>
+            <div>
+              <div class="label">Email</div>
+              <div class="value" id="emailValue">Not added</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="ph-fill ph-phone"></i>
+            <div>
+              <div class="label">Phone</div>
+              <div class="value" id="phoneValue">Not added</div>
+            </div>
+          </div>
+        </div>
+        <form class="edit-form" id="accountForm">
+          <div class="photo-editor">
+            <div class="photo-preview" id="photoPreview">H</div>
+            <div>
+              <div class="photo-controls">
+                <label class="photo-upload-btn" for="photoInput">
+                  <i class="ph-bold ph-camera"></i> Add photo
+                </label>
+                <button class="photo-remove-btn" id="removePhotoBtn" type="button">
+                  <i class="ph-bold ph-trash"></i> Remove
+                </button>
+              </div>
+              <p class="photo-help">Use a clear JPG, PNG, or WebP image. It will be resized before saving.</p>
+              <input type="file" id="photoInput" accept="image/png,image/jpeg,image/webp" hidden>
+              <input type="hidden" name="profilePhoto" id="profilePhotoInput">
+            </div>
+          </div>
+          <label>
+            Full name
+            <input type="text" name="name" id="nameInput" required>
+          </label>
+          <label>
+            Phone
+            <input type="tel" name="phone" id="phoneInput" required>
+          </label>
+          <div class="edit-actions">
+            <button class="save-btn" type="submit"><i class="ph-bold ph-check"></i> Save</button>
+            <button class="cancel-btn" type="button" data-cancel-target="accountPanel">Cancel</button>
+          </div>
+          <p class="form-message" id="accountMessage" role="status"></p>
+        </form>
+      </section>
+
+      <section class="panel safe-card" id="safetyPanel">
+        <div class="panel-heading">
+          <h2>Safety Setup</h2>
+          <button class="edit-btn" type="button" data-edit-target="safetyPanel"><i class="ph-bold ph-pencil-simple"></i> Edit</button>
+        </div>
+        <div class="info-list">
+          <div class="info-item">
+            <i class="ph-fill ph-users-three"></i>
+            <div>
+              <div class="label">Emergency contact</div>
+              <div class="value" id="emergencyValue">Not added</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="ph-fill ph-clock-counter-clockwise"></i>
+            <div>
+              <div class="label">Last login</div>
+              <div class="value" id="loginValue">Just now</div>
+            </div>
+          </div>
+        </div>
+        <form class="edit-form" id="safetyForm">
+          <div class="contacts-editor" id="contactsEditor"></div>
+          <button class="add-contact-btn" id="addContactBtn" type="button">
+            <i class="ph-bold ph-plus"></i> Add contact
+          </button>
+          <div class="edit-actions">
+            <button class="save-btn" type="submit"><i class="ph-bold ph-check"></i> Save</button>
+            <button class="cancel-btn" type="button" data-cancel-target="safetyPanel">Cancel</button>
+          </div>
+          <p class="form-message" id="safetyMessage" role="status"></p>
+        </form>
+        <div class="actions">
+          <a class="action-btn" href="index.html#sos"><i class="ph-fill ph-siren"></i> SOS Demo</a>
+          <a class="action-btn secondary" href="index.html#features"><i class="ph-fill ph-map-trifold"></i> Safety Tools</a>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<script>
+  function getEmergencyContacts(emergency) {
+    if (!emergency) {
+      return [];
+    }
+
+    if (typeof emergency === 'string') {
+      return emergency.trim()
+        ? [{ name: '', relation: '', phone: emergency.trim(), email: '' }]
+        : [];
+    }
+
+    const contacts = Array.isArray(emergency) ? emergency : [emergency];
+    return contacts
+      .map(contact => ({
+        name: contact.name || '',
+        relation: contact.relation || '',
+        phone: contact.phone || '',
+        email: contact.email || ''
+      }))
+      .filter(contact => contact.name || contact.relation || contact.phone || contact.email);
+  }
+
+  function formatEmergency(emergency) {
+    const contacts = getEmergencyContacts(emergency);
+    if (!contacts.length) return 'Not added';
+
+    return contacts.map((contact, index) => {
+      const parts = [
+        contact.name || `Contact ${index + 1}`,
+        contact.relation,
+        contact.phone,
+        contact.email
+      ].filter(Boolean);
+
+      return parts.join(' | ');
+    }).join('\n');
+  }
+
+  function escapeAttr(value) {
+    return String(value || '')
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function renderContactEditor(contacts) {
+    const editor = document.getElementById('contactsEditor');
+    const visibleContacts = contacts.length
+      ? contacts
+      : [{ name: '', relation: '', phone: '', email: '' }];
+
+    editor.innerHTML = visibleContacts.map((contact, index) => `
+      <div class="contact-editor" data-contact-index="${index}">
+        <div class="contact-editor-heading">
+          <span>Contact ${index + 1}</span>
+          <button class="contact-remove" type="button" aria-label="Remove contact" ${visibleContacts.length === 1 ? 'hidden' : ''}>
+            <i class="ph-bold ph-x"></i>
+          </button>
+        </div>
+        <div class="edit-field-grid">
+          <label>
+            Contact person
+            <input type="text" name="emergencyName" placeholder="Contact person name" value="${escapeAttr(contact.name)}" required>
+          </label>
+          <label>
+            Relation
+            <input type="text" name="emergencyRelation" placeholder="Mother, friend, sibling..." value="${escapeAttr(contact.relation)}" required>
+          </label>
+        </div>
+        <div class="edit-field-grid">
+          <label>
+            Contact number
+            <input type="tel" name="emergencyPhone" placeholder="Trusted contact number" value="${escapeAttr(contact.phone)}" required>
+          </label>
+          <label>
+            Contact email
+            <input type="email" name="emergencyEmail" placeholder="contact@example.com" value="${escapeAttr(contact.email)}" required>
+          </label>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderProfile(user) {
+    const name = user.name || 'Here I Am user';
+    const firstName = name.split(' ')[0];
+    const emergencyContacts = getEmergencyContacts(user.emergency);
+    const avatar = document.getElementById('avatar');
+    const photoPreview = document.getElementById('photoPreview');
+    const initial = name.charAt(0).toUpperCase();
+    const profilePhoto = user.profilePhoto || '';
+
+    document.getElementById('welcomeTitle').textContent = `Welcome, ${firstName}.`;
+    avatar.innerHTML = profilePhoto
+      ? `<img src="${profilePhoto}" alt="${escapeAttr(name)} profile photo">`
+      : initial;
+    photoPreview.innerHTML = profilePhoto
+      ? `<img src="${profilePhoto}" alt="${escapeAttr(name)} profile photo preview">`
+      : initial;
+    document.getElementById('nameValue').textContent = user.name || 'Not added';
+    document.getElementById('emailValue').textContent = user.email || 'Not added';
+    document.getElementById('phoneValue').textContent = user.phone || 'Not added';
+    document.getElementById('emergencyValue').textContent = formatEmergency(user.emergency);
+    document.getElementById('trustedContactCount').textContent = String(emergencyContacts.length);
+    document.getElementById('loginValue').textContent = user.signedInAt
+      ? new Date(user.signedInAt).toLocaleString()
+      : 'Just now';
+    document.getElementById('nameInput').value = user.name || '';
+    document.getElementById('phoneInput').value = user.phone || '';
+    document.getElementById('profilePhotoInput').value = profilePhoto;
+    renderContactEditor(emergencyContacts);
+  }
+
+  function resizeProfilePhoto(file) {
+    return new Promise((resolve, reject) => {
+      if (!file.type.match(/^image\/(png|jpeg|webp)$/)) {
+        reject(new Error('Please choose a PNG, JPG, or WebP image.'));
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const image = new Image();
+        image.onload = () => {
+          const size = 320;
+          const canvas = document.createElement('canvas');
+          const context = canvas.getContext('2d');
+          const scale = Math.max(size / image.width, size / image.height);
+          const width = image.width * scale;
+          const height = image.height * scale;
+
+          canvas.width = size;
+          canvas.height = size;
+          context.drawImage(image, (size - width) / 2, (size - height) / 2, width, height);
+          resolve(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        image.onerror = () => reject(new Error('Could not read that image.'));
+        image.src = reader.result;
+      };
+      reader.onerror = () => reject(new Error('Could not read that image.'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function setProfilePhoto(photo) {
+    const name = document.getElementById('nameInput').value || (window.profileUser || {}).name || 'Here I Am user';
+    const initial = name.charAt(0).toUpperCase();
+    document.getElementById('profilePhotoInput').value = photo;
+    document.getElementById('photoPreview').innerHTML = photo
+      ? `<img src="${photo}" alt="${escapeAttr(name)} profile photo preview">`
+      : initial;
+  }
+
+  function collectEmergencyContacts() {
+    return Array.from(document.querySelectorAll('.contact-editor')).map(contact => ({
+      name: contact.querySelector('[name="emergencyName"]').value.trim(),
+      relation: contact.querySelector('[name="emergencyRelation"]').value.trim(),
+      phone: contact.querySelector('[name="emergencyPhone"]').value.trim(),
+      email: contact.querySelector('[name="emergencyEmail"]').value.trim()
+    }));
+  }
+
+  function setPanelEditing(panelId, isEditing) {
+    const panel = document.getElementById(panelId);
+    panel.classList.toggle('editing', isEditing);
+  }
+
+  async function saveProfile(updates, messageId) {
+    const message = document.getElementById(messageId);
+    const current = window.profileUser || {};
+    const payload = {
+      name: current.name || '',
+      phone: current.phone || '',
+      emergency: current.emergency || '',
+      profilePhoto: current.profilePhoto || '',
+      ...updates
+    };
+
+    message.style.color = 'var(--safe-green)';
+    message.textContent = 'Saving...';
+
+    const response = await fetch('/api/profile', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json();
+
+    if (!response.ok) {
+      message.style.color = 'var(--rose-light)';
+      message.textContent = result.message || 'Could not save changes.';
+      return null;
+    }
+
+    window.profileUser = result.user;
+    renderProfile(result.user);
+    message.textContent = 'Saved.';
+    return result.user;
+  }
+
+  window.profileReady.then(() => {
+    const user = window.profileUser || {};
+    renderProfile(user);
+  });
+
+  document.querySelectorAll('[data-edit-target]').forEach((button) => {
+    button.addEventListener('click', () => {
+      renderProfile(window.profileUser || {});
+      setPanelEditing(button.dataset.editTarget, true);
+    });
+  });
+
+  document.querySelectorAll('[data-cancel-target]').forEach((button) => {
+    button.addEventListener('click', () => {
+      renderProfile(window.profileUser || {});
+      document.getElementById('accountMessage').textContent = '';
+      document.getElementById('safetyMessage').textContent = '';
+      setPanelEditing(button.dataset.cancelTarget, false);
+    });
+  });
+
+  document.getElementById('accountForm').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const user = await saveProfile({
+      name: form.get('name'),
+      phone: form.get('phone'),
+      profilePhoto: form.get('profilePhoto')
+    }, 'accountMessage');
+
+    if (user) setPanelEditing('accountPanel', false);
+  });
+
+  document.getElementById('photoInput').addEventListener('change', async (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const message = document.getElementById('accountMessage');
+    message.style.color = 'var(--muted)';
+    message.textContent = 'Preparing photo...';
+
+    try {
+      const photo = await resizeProfilePhoto(file);
+      setProfilePhoto(photo);
+      message.style.color = 'var(--safe-green)';
+      message.textContent = 'Photo ready. Save to keep it.';
+    } catch (error) {
+      message.style.color = 'var(--rose-light)';
+      message.textContent = error.message;
+    } finally {
+      event.target.value = '';
+    }
+  });
+
+  document.getElementById('removePhotoBtn').addEventListener('click', () => {
+    setProfilePhoto('');
+    const message = document.getElementById('accountMessage');
+    message.style.color = 'var(--muted)';
+    message.textContent = 'Photo removed. Save to keep this change.';
+  });
+
+  document.getElementById('safetyForm').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const user = await saveProfile({
+      emergency: collectEmergencyContacts()
+    }, 'safetyMessage');
+
+    if (user) setPanelEditing('safetyPanel', false);
+  });
+
+  document.getElementById('addContactBtn').addEventListener('click', () => {
+    const contacts = collectEmergencyContacts();
+    contacts.push({ name: '', relation: '', phone: '', email: '' });
+    renderContactEditor(contacts);
+  });
+
+  document.getElementById('contactsEditor').addEventListener('click', (event) => {
+    const removeButton = event.target.closest('.contact-remove');
+    if (!removeButton) return;
+
+    const contactEditor = removeButton.closest('.contact-editor');
+    const contactIndex = Number(contactEditor.dataset.contactIndex);
+    const contacts = collectEmergencyContacts();
+    contacts.splice(contactIndex, 1);
+    renderContactEditor(contacts);
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    await fetch('/api/logout', { method: 'POST' });
+    window.location.href = 'login.html';
+  });
+</script>
+</body>
+</html>
